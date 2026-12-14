@@ -14,6 +14,21 @@
 (type_spec name: (type_identifier) @name type: (interface_type)) @definition.interface
 (type_spec name: (type_identifier) @name) @definition.type
 (type_alias name: (type_identifier) @name) @definition.type
+; An embedded field: the struct gets its methods, found through it the way
+; a class's are found through its base, the shallowest first.
+(type_spec
+  name: (type_identifier) @owner
+  type: (struct_type
+    (field_declaration_list
+      (field_declaration
+        !name
+        type: [
+          (type_identifier) @name
+          (pointer_type (type_identifier) @name)
+          (qualified_type name: (type_identifier) @name)
+          (pointer_type (qualified_type name: (type_identifier) @name))
+          (generic_type type: (type_identifier) @name)
+        ]) @relation.inherits)))
 ; Without the field: `name:` matches only the first name of `const a, b = 1, 2`
 (source_file (const_declaration (const_spec (identifier) @name) @definition.constant))
 (source_file (var_declaration (var_spec name: (identifier) @name) @definition.constant))

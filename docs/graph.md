@@ -20,7 +20,9 @@ several do, there is no link.
 In Java, C#, PHP, Ruby, Rust, Python, Go, TypeScript, JavaScript, Kotlin, Dart,
 Swift, Scala, Groovy, and Zig, a method called on a variable is looked up in the
 type the variable is declared with (`Gson gson`, `var gson = new Gson()`,
-`gson = Gson.new`) and the types it extends.
+`gson = Gson.new`) and the types it extends. In Go, the types a struct embeds
+count as types it extends: a method they bring is found through the struct, the
+shallowest first.
 
 A call on what a method returns, such as
 `new GsonBuilder().setPrettyPrinting().create()`, takes the return type the method
