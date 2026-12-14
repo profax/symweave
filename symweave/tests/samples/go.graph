@@ -11,6 +11,13 @@ node function main.go::main L12-18
 node type main.go::settings L22
 node module module:go:github.com/acme/log
 node package store/
+node file store/embedded.go
+node type store/embedded.go::Base L4 [base embedded two levels down its method promoted outer]
+node method store/embedded.go::Base::Hello L6
+node type store/embedded.go::Inner L8-10
+node method store/embedded.go::Inner::Own L12
+node type store/embedded.go::Outer L14-17
+node function store/embedded.go::Promoted L20-24 [promoted calls methods that outer gets types embeds]
 node file store/inside_test.go
 node function store/inside_test.go::checkInside L5
 node constant store/inside_test.go::min L3
@@ -90,6 +97,7 @@ edge calls main.go::main -> main.go::helper via file
 edge calls main.go::main -> store/store.go::New via path
 edge calls main.go::main -> store/store.go::Store::Save via type
 edge references main.go::main -> store/store.go::Max via path
+edge contains store/ -> store/embedded.go
 edge contains store/ -> store/inside_test.go
 edge contains store/ -> store/limits.go
 edge contains store/ -> store/outside_test.go
@@ -98,6 +106,17 @@ edge contains store/ -> store/schema.go
 edge contains store/ -> store/store.go
 edge contains store/ -> store/typed.go
 edge contains store/ -> store/write.go
+edge contains store/embedded.go -> store/embedded.go::Base
+edge contains store/embedded.go -> store/embedded.go::Inner
+edge contains store/embedded.go -> store/embedded.go::Outer
+edge contains store/embedded.go -> store/embedded.go::Promoted
+edge contains store/embedded.go::Base -> store/embedded.go::Base::Hello
+edge contains store/embedded.go::Inner -> store/embedded.go::Inner::Own
+edge inherits store/embedded.go::Inner -> store/embedded.go::Base via file
+edge inherits store/embedded.go::Outer -> store/embedded.go::Inner via file
+edge calls store/embedded.go::Promoted -> store/embedded.go::Base::Hello via type
+edge calls store/embedded.go::Promoted -> store/embedded.go::Inner::Own via type
+edge calls store/embedded.go::Promoted -> store/embedded.go::Outer via file
 edge contains store/inside_test.go -> store/inside_test.go::checkInside
 edge contains store/inside_test.go -> store/inside_test.go::min
 edge references store/inside_test.go::checkInside -> store/inside_test.go::min via file
