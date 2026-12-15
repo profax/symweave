@@ -19,10 +19,9 @@ const STYLE: &str = include_str!("view.css");
 /// flash the other one.
 const BOOT: &str = include_str!("boot.js");
 const SCRIPT: &str = include_str!("view.js");
-/// Inline, so the browser does not ask the folder for favicon.ico.
-const ICON: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E\
-%3Cpath d='M4 4L12 6L6 12Z' stroke='%23888' fill='none'/%3E%3Ccircle cx='4' cy='4' r='2.5' fill='%23257de0'/%3E\
-%3Ccircle cx='12' cy='6' r='2.5' fill='%23f47230'/%3E%3Ccircle cx='6' cy='12' r='2.5' fill='%2300b894'/%3E%3C/svg%3E";
+/// The Symweave mark, 64 px, inline as a data URL, so the browser does not
+/// ask the folder for favicon.ico.
+const ICON: &[u8] = include_bytes!("icon.png");
 
 /// Up to this many folders each keep a color, the last the gray; past it,
 /// the seven largest keep theirs and the rest share the gray, "Other". The
@@ -68,14 +67,16 @@ pub fn page(graph: &Graph, title: &str) -> String {
         base64(&sha256(STYLE.as_bytes())),
     );
     let title = escape(title);
-    let mut out = String::with_capacity(json.len() + STYLE.len() + SCRIPT.len() + 2048);
+    let icon = base64(ICON);
+    let mut out =
+        String::with_capacity(json.len() + STYLE.len() + SCRIPT.len() + icon.len() + 2048);
     let _ = write!(
         out,
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n\
          <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
          <meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\">\n\
          <meta name=\"color-scheme\" content=\"light dark\">\n\
-         <link rel=\"icon\" href=\"{ICON}\">\n\
+         <link rel=\"icon\" type=\"image/png\" href=\"data:image/png;base64,{icon}\">\n\
          <meta name=\"description\" content=\"The code graph of {title}, written by symweave.\">\n\
          <title>{title}: symweave</title>\n<script>{BOOT}</script>\n<style>{STYLE}</style>\n</head>\n"
     );
@@ -364,7 +365,7 @@ fn base64(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{BOOT, SCRIPT, STYLE, base64, groups, page, sha256};
+    use super::{BOOT, ICON, SCRIPT, STYLE, base64, groups, page, sha256};
     use crate::graph::{Edge, Graph, Node, Via};
 
     fn node(id: &str, label: &str, kind: &str, file: &str) -> Node {
@@ -412,6 +413,11 @@ mod tests {
             assert!(html.contains(code), "a block is not inline as hashed");
         }
         assert!(html.contains("default-src 'none'"));
+        // The tab shows the Symweave mark: a 64 px PNG, inline.
+        assert!(ICON.starts_with(b"\x89PNG\r\n\x1a\n"));
+        assert_eq!(&ICON[16..24], &[0, 0, 0, 64, 0, 0, 0, 64]);
+        assert!(html.contains(&format!("href=\"data:image/png;base64,{}\"", base64(ICON))));
+        assert!(html.contains("img-src data:"));
         assert!(html.contains("base-uri 'none'"));
         assert!(html.contains("object-src 'none'"));
         assert!(!html.contains("unsafe-"));

@@ -101,8 +101,8 @@ text never takes a folder's color.
 ## Do not
 
 - No color outside the token blocks, except the folder dots, which the
-  script paints from the tokens, and the page's icon in `mod.rs`, which
-  carries its own.
+  script paints from the tokens, and the page's icon, the Symweave mark
+  (`view/icon.png`, 64 px, inline), which carries its own.
 - No left stripe, no `·` separator, no arrows or chevrons to mean "click".
 - No `outline: none`; focus is a 2 px outline, inside the edge of a control
   that has one.

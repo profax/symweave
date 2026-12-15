@@ -47,6 +47,7 @@ const BINARY: &[&str] = &[
     "docs/readme/header.en.png",
     "docs/readme/header.ru.png",
     "docs/readme/social.png",
+    "symweave/src/view/icon.png",
 ];
 
 fn root() -> &'static Path {
