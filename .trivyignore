@@ -1,0 +1,6 @@
+# trivy exceptions (ws secscan). symweave/tests/samples/hcl is sample code the
+# parser is tested on, it creates no servers
+
+AWS-0028
+AWS-0131
+AWS-0344

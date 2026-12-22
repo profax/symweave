@@ -1,0 +1,7 @@
+# Commit hashes of the repositories the accuracy check clones, not tokens (ws secscan)
+36ae7a62e41cb30831786726267f9a12fc2278fe:accuracy/projects.toml:sourcegraph-access-token:84
+311b808022fadb146f5aae9c43ca1e58701807fb:accuracy/projects.toml:sourcegraph-access-token:61
+5a588c4fec7c44dfb5f08a5bb86a702cbb30b493:accuracy/projects.toml:sourcegraph-access-token:19
+5a588c4fec7c44dfb5f08a5bb86a702cbb30b493:accuracy/projects.toml:sourcegraph-access-token:28
+5a588c4fec7c44dfb5f08a5bb86a702cbb30b493:accuracy/projects.toml:sourcegraph-access-token:39
+5a588c4fec7c44dfb5f08a5bb86a702cbb30b493:accuracy/projects.toml:sourcegraph-access-token:48
