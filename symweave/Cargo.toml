@@ -53,7 +53,7 @@ tree-sitter-zig = "1.1.2"
 # musl's own allocator makes a build of the graph twice as long. `override`
 # gives mimalloc the C code too, which is tree-sitter and the grammars
 [target.'cfg(target_env = "musl")'.dependencies]
-mimalloc = { version = "0.1.52", features = ["override"] }
+mimalloc = { version = "3.7.3", features = ["override"] }
 
 [lints]
 workspace = true
